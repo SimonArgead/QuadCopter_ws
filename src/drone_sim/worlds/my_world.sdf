@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="my_world">
+
+    <!-- Geographic coordinates for magnetometer -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>56.1629</latitude_deg>
+      <longitude_deg>10.2039</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <!-- Lightweight physics configuration -->
+    <physics name="default_physics" type="ode">
+      <!-- Run as fast as possible -->
+      <real_time_update_rate>0</real_time_update_rate>
+
+      <!-- Target real-time -->
+      <real_time_factor>1.0</real_time_factor>
+
+      <!-- Physics step size -->
+      <max_step_size>0.004</max_step_size> <!-- 0.002 = 500Hz, 0.004 = 250Hz -->
+
+      <!-- Reduce solver load -->
+      <iters>20</iters>
+      <sor>1.0</sor>
+      <cfm>0.0</cfm>
+      <erp>0.2</erp>
+    </physics>
+
+    <!-- Lightweight rendering -->
+    <scene>
+      <shadows>false</shadows>
+      <sky>
+        <enable>false</enable>
+      </sky>
+    </scene>
+
+    <!-- Physics system plugin -->
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+
+    <!-- Scene broadcaster (GUI) -->
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+
+    <!-- Ground plane -->
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>200 200</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>200 200</size>
+            </plane>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    
+    <!-- Spawn drone -->
+    <!--
+    <include>
+      <uri>model://x500</uri>
+      <pose>0 0 0 0 0 0</pose>
+      <name>x500</name>
+    </include>
+    -->
+
+  </world>
+</sdf>
